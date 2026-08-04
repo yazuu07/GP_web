@@ -1,1276 +1,205 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gilda T. Palomar — Operations Specialist & Freight VA</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --black: #0D0D0D;
-    --white: #FAFAF8;
-    --gray-50: #F5F4F0;
-    --gray-100: #E8E7E2;
-    --gray-300: #BFBDB8;
-    --gray-500: #8A8880;
-    --gray-700: #4A4945;
-    --accent: #1A3A5C;
-    --accent-light: #EAF1F8;
-    --line: rgba(0,0,0,0.10);
-  }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    font-family: 'Inter', sans-serif;
-    background: var(--white);
-    color: var(--black);
-    font-size: 15px;
-    line-height: 1.65;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  /* NAV */
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0;
-    height: 64px;
-    background: rgba(250,250,248,0.92);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--line);
-  }
-
-  .nav-inner {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 0 48px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 100%;
-    width: 100%;
-  }
-
-  .nav-logo {
-    font-family: 'EB Garamond', serif;
-    font-size: 18px;
-    font-weight: 400;
-    letter-spacing: 0.01em;
-    color: var(--black);
-    text-decoration: none;
-  }
-
-  .nav-links {
-    display: flex;
-    gap: 32px;
-    list-style: none;
-  }
-
-  .nav-links a {
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--gray-700);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-
-  .nav-links a:hover { color: var(--black); }
-
-  .nav-cta {
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--white) !important;
-    background: var(--accent);
-    padding: 9px 20px;
-    border-radius: 4px;
-    text-decoration: none;
-    transition: opacity 0.2s;
-  }
-
-  .nav-cta:hover { opacity: 0.85; }
-
-  /* HERO */
-  .hero {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    padding: 100px 0 80px;
-    border-bottom: 1px solid var(--line);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .hero .container {
-    width: 100%;
-  }
-
-  .hero-grid {
-    display: grid;
-    grid-template-columns: 1fr 420px;
-    gap: 80px;
-    align-items: center;
-  }
-
-  .hero-left {}
-
-  .hero-tag {
-    display: inline-block;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--accent);
-    border: 1px solid var(--accent);
-    padding: 5px 12px;
-    border-radius: 2px;
-    margin-bottom: 36px;
-  }
-
-  .hero h1 {
-    font-family: 'EB Garamond', serif;
-    font-size: clamp(36px, 5vw, 72px);
-    font-weight: 400;
-    line-height: 1.05;
-    letter-spacing: -0.02em;
-    margin-bottom: 28px;
-  }
-
-  .hero h1 em {
-    font-style: italic;
-    color: var(--accent);
-  }
-
-  .hero-sub {
-    font-size: 16px;
-    color: var(--gray-700);
-    line-height: 1.7;
-    margin-bottom: 40px;
-    max-width: 480px;
-  }
-
-  .hero-actions {
-    display: flex;
-    gap: 16px;
-    align-items: center;
-    flex-wrap: wrap;
-  }
-
-  /* HERO PHOTO */
-  .hero-photo-wrap {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    position: relative;
-  }
-
-  .hero-photo-ring {
-    width: 340px;
-    height: 340px;
-    border-radius: 50%;
-    border: 2px solid var(--accent);
-    padding: 8px;
-    position: relative;
-    flex-shrink: 0;
-  }
-
-  .hero-photo-ring::before {
-    content: '';
-    position: absolute;
-    inset: -10px;
-    border-radius: 50%;
-    border: 1px dashed var(--gray-300);
-  }
-
-  .hero-photo-inner {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    background: var(--accent-light);
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 80px;
-    color: var(--accent);
-    font-family: 'EB Garamond', serif;
-    letter-spacing: -0.02em;
-    user-select: none;
-  }
-
-  .hero-photo-inner img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center top;
-  }
-
-  .btn-primary {
-    display: inline-block;
-    background: var(--black);
-    color: var(--white);
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    padding: 14px 28px;
-    border-radius: 4px;
-    text-decoration: none;
-    transition: background 0.2s;
-  }
-
-  .btn-primary:hover { background: var(--accent); }
-
-  .btn-ghost {
-    display: inline-block;
-    color: var(--gray-700);
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    padding: 14px 0;
-    text-decoration: none;
-    border-bottom: 1px solid var(--gray-300);
-    transition: color 0.2s, border-color 0.2s;
-  }
-
-  .btn-ghost:hover { color: var(--black); border-color: var(--black); }
-
-  .hero-stats {
-    display: flex;
-    gap: 40px;
-    margin-top: 56px;
-    padding-top: 40px;
-    border-top: 1px solid var(--line);
-    flex-wrap: wrap;
-  }
-
-  .stat-num {
-    font-family: 'EB Garamond', serif;
-    font-size: 36px;
-    font-weight: 400;
-    color: var(--black);
-    line-height: 1;
-    margin-bottom: 4px;
-  }
-
-  .stat-label {
-    font-size: 12px;
-    color: var(--gray-500);
-    letter-spacing: 0.04em;
-  }
-
-  /* TICKER */
-  .ticker {
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    padding: 14px 0;
-    overflow: hidden;
-    background: var(--gray-50);
-  }
-
-  .ticker-inner {
-    display: flex;
-    gap: 48px;
-    white-space: nowrap;
-    animation: ticker 22s linear infinite;
-  }
-
-  .ticker-item {
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--gray-500);
-    flex-shrink: 0;
-  }
-
-  .ticker-item span { color: var(--accent); margin-right: 8px; }
-
-  @keyframes ticker {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
-  }
-
-  /* SECTION BASE */
-  section { padding: 100px 0; }
-
-  .container {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 0 48px;
-  }
-
-  .section-eyebrow {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--gray-500);
-    margin-bottom: 16px;
-  }
-
-  .section-title {
-    font-family: 'EB Garamond', serif;
-    font-size: clamp(28px, 4vw, 48px);
-    font-weight: 400;
-    line-height: 1.15;
-    letter-spacing: -0.01em;
-    max-width: 640px;
-    margin-bottom: 56px;
-  }
-
-  .rule { border: none; border-top: 1px solid var(--line); margin-bottom: 56px; }
-
-  /* ABOUT */
-  .about-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: start;
-  }
-
-  .about-body {
-    font-size: 16px;
-    color: var(--gray-700);
-    line-height: 1.8;
-  }
-
-  .about-body p + p { margin-top: 20px; }
-
-  .about-body strong { color: var(--black); font-weight: 500; }
-
-  .detail-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-  }
-
-  .detail-list li {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    padding: 14px 0;
-    border-bottom: 1px solid var(--line);
-    font-size: 14px;
-  }
-
-  .detail-list .key { color: var(--gray-500); font-weight: 400; }
-  .detail-list .val { color: var(--black); font-weight: 500; text-align: right; }
-
-  .cert-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--accent-light);
-    color: var(--accent);
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    padding: 8px 14px;
-    border-radius: 4px;
-    margin-top: 28px;
-  }
-
-  .cert-badge::before {
-    content: '✓';
-    font-size: 14px;
-    font-weight: 700;
-  }
-
-  /* EXPERIENCE */
-  .exp-section { background: var(--gray-50); }
-
-  .exp-list { width: 100%; }
-
-  .exp-item {
-    display: grid;
-    grid-template-columns: 200px 1fr;
-    gap: 48px;
-    padding: 48px 0;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .exp-item:first-child { padding-top: 0; }
-
-  .exp-meta { padding-top: 4px; }
-
-  .exp-period {
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--gray-500);
-    margin-bottom: 6px;
-  }
-
-  .exp-company {
-    font-size: 13px;
-    color: var(--gray-700);
-    line-height: 1.5;
-  }
-
-  .exp-role {
-    font-family: 'EB Garamond', serif;
-    font-size: 22px;
-    font-weight: 500;
-    margin-bottom: 16px;
-    letter-spacing: -0.01em;
-  }
-
-  .exp-tasks {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-bottom: 20px;
-  }
-
-  .exp-tasks li {
-    font-size: 14px;
-    color: var(--gray-700);
-    line-height: 1.6;
-    padding-left: 16px;
-    position: relative;
-  }
-
-  .exp-tasks li::before {
-    content: '—';
-    position: absolute;
-    left: 0;
-    color: var(--gray-300);
-  }
-
-  .exp-achievement {
-    background: var(--white);
-    border-left: 3px solid var(--accent);
-    padding: 14px 18px;
-    border-radius: 0 4px 4px 0;
-    font-size: 13px;
-    color: var(--accent);
-    font-weight: 500;
-    line-height: 1.5;
-    margin-top: 20px;
-  }
-
-  .exp-achievement::before {
-    display: block;
-    content: 'Key Achievement';
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 6px;
-    opacity: 0.6;
-  }
-
-  /* SKILLS */
-  .skills-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 2px;
-    background: var(--line);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    overflow: hidden;
-  }
-
-  .skill-card {
-    background: var(--white);
-    padding: 32px 28px;
-  }
-
-  .skill-card-icon {
-    font-size: 24px;
-    margin-bottom: 16px;
-  }
-
-  .skill-card-title {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--black);
-    margin-bottom: 12px;
-    letter-spacing: 0.01em;
-  }
-
-  .skill-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  .skill-tag {
-    font-size: 12px;
-    color: var(--gray-700);
-    background: var(--gray-50);
-    border: 1px solid var(--gray-100);
-    padding: 4px 10px;
-    border-radius: 3px;
-  }
-
-  /* FREIGHT TRAINING */
-  .training-section { background: var(--accent); color: var(--white); }
-
-  .training-section .section-eyebrow { color: rgba(255,255,255,0.5); }
-  .training-section .section-title { color: var(--white); max-width: 700px; }
-  .training-section .rule { border-color: rgba(255,255,255,0.15); }
-
-  .training-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 1px;
-    background: rgba(255,255,255,0.12);
-    border: 1px solid rgba(255,255,255,0.12);
-    border-radius: 6px;
-    overflow: hidden;
-  }
-
-  .training-item {
-    padding: 24px 22px;
-    background: rgba(255,255,255,0.04);
-    font-size: 13px;
-    color: rgba(255,255,255,0.75);
-    line-height: 1.5;
-    transition: background 0.2s;
-  }
-
-  .training-item:hover { background: rgba(255,255,255,0.08); }
-
-  .training-item::before {
-    content: '↗';
-    display: block;
-    font-size: 16px;
-    color: rgba(255,255,255,0.35);
-    margin-bottom: 8px;
-  }
-
-  /* SOFT SKILLS */
-  .soft-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    max-width: 900px;
-  }
-
-  .soft-pill {
-    font-size: 14px;
-    font-weight: 400;
-    color: var(--gray-700);
-    border: 1px solid var(--gray-100);
-    padding: 10px 20px;
-    border-radius: 100px;
-    background: var(--white);
-  }
-
-  /* CONTACT */
-  .contact-section { background: var(--black); color: var(--white); }
-  .contact-section .container { padding-top: 0; padding-bottom: 0; }
-
-  .contact-section .section-eyebrow { color: rgba(255,255,255,0.4); }
-
-  .contact-title {
-    font-family: 'EB Garamond', serif;
-    font-size: clamp(32px, 5vw, 64px);
-    font-weight: 400;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    max-width: 680px;
-    margin-bottom: 48px;
-  }
-
-  .contact-title em { font-style: italic; color: rgba(255,255,255,0.4); }
-
-  .contact-links {
-    display: flex;
-    gap: 32px;
-    flex-wrap: wrap;
-    padding-top: 32px;
-    border-top: 1px solid rgba(255,255,255,0.1);
-  }
-
-  .contact-link {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    text-decoration: none;
-  }
-
-  .contact-link-label {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.35);
-  }
-
-  .contact-link-val {
-    font-size: 15px;
-    color: var(--white);
-    transition: opacity 0.2s;
-  }
-
-  .contact-link:hover .contact-link-val { opacity: 0.65; }
-
-  /* FOOTER */
-  footer {
-    background: var(--black);
-    border-top: 1px solid rgba(255,255,255,0.07);
-    padding: 24px 0;
-    font-size: 12px;
-    color: rgba(255,255,255,0.25);
-  }
-
-  /* RESPONSIVE */
-  @media (max-width: 1024px) {
-    .hero-grid { grid-template-columns: 1fr 320px; gap: 48px; }
-    .hero-photo-ring { width: 280px; height: 280px; }
-  }
-
-  @media (max-width: 768px) {
-    nav { padding: 0; }
-    .nav-inner { padding: 0 20px; }
-    .nav-links { display: none; }
-
-    section { padding: 64px 0; }
-    .container { padding: 0 20px; }
-
-    /* Hero stacks vertically on mobile */
-    .hero { padding: 90px 0 56px; min-height: auto; }
-    .hero-grid {
-      grid-template-columns: 1fr;
-      gap: 40px;
-      text-align: center;
-    }
-    .hero-grid .hero-left { order: 2; }
-    .hero-photo-wrap { order: 1; }
-    .hero-photo-ring { width: 200px; height: 200px; }
-    .hero-photo-inner { font-size: 52px; }
-    .hero-sub { max-width: 100%; margin-left: auto; margin-right: auto; }
-    .hero-actions { justify-content: center; }
-    .hero-stats { justify-content: center; gap: 24px; }
-
-    /* About */
-    .about-grid { grid-template-columns: 1fr; gap: 40px; }
-
-    /* Experience */
-    .exp-item { grid-template-columns: 1fr; gap: 4px; }
-    .exp-meta { padding-top: 0; }
-    .exp-period { margin-bottom: 2px; }
-
-    /* Skills */
-    .skills-grid { grid-template-columns: 1fr 1fr; }
-
-    /* Certs */
-    .cert-cards { grid-template-columns: 1fr; grid-auto-rows: auto; }
-
-    /* Training */
-    .training-grid { grid-template-columns: 1fr 1fr; }
-
-    /* Contact */
-    .contact-links { gap: 20px; flex-direction: column; }
-    .contact-title { font-size: clamp(28px, 7vw, 40px); }
-
-    /* Footer */
-    footer .container { flex-direction: column; gap: 8px; justify-content: center; text-align: center; }
-  }
-
-  @media (max-width: 480px) {
-    .skills-grid { grid-template-columns: 1fr; }
-    .training-grid { grid-template-columns: 1fr; }
-    .hero-stats { gap: 16px; }
-    .stat-num { font-size: 28px; }
-    nav .nav-cta { padding: 7px 14px; font-size: 12px; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .ticker-inner { animation: none; }
-  }
-
-  /* CERTIFICATES */
-  .cert-section { background: var(--gray-50); }
-
-  .cert-cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    grid-auto-rows: 1fr;
-    gap: 20px;
-    align-items: stretch;
-  }
-
-  .cert-card {
-    background: var(--white);
-    border: 1px solid var(--gray-100);
-    border-radius: 8px;
-    padding: 32px 28px;
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    position: relative;
-    overflow: hidden;
-    transition: border-color 0.2s, box-shadow 0.2s;
-  }
-
-  .cert-card:hover {
-    border-color: var(--accent);
-    box-shadow: 0 4px 24px rgba(26,58,92,0.08);
-  }
-
-  .cert-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 3px;
-    background: var(--accent);
-    opacity: 0;
-    transition: opacity 0.2s;
-  }
-
-  .cert-card:hover::before { opacity: 1; }
-
-  .cert-icon {
-    width: 44px; height: 44px;
-    border-radius: 8px;
-    background: var(--accent-light);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 20px;
-    margin-bottom: 20px;
-    flex-shrink: 0;
-  }
-
-  .cert-issuer {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--gray-500);
-    margin-bottom: 8px;
-  }
-
-  .cert-name {
-    font-family: 'EB Garamond', serif;
-    font-size: 20px;
-    font-weight: 500;
-    color: var(--black);
-    line-height: 1.25;
-    margin-bottom: 12px;
-  }
-
-  .cert-desc {
-    font-size: 13px;
-    color: var(--gray-700);
-    line-height: 1.6;
-    flex: 1;
-    margin-bottom: 0;
-    padding-bottom: 20px;
-  }
-
-  .cert-card .cert-footer {
-    margin-top: auto;
-    padding-top: 16px;
-  }
-
-  .cert-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-top: 16px;
-    border-top: 1px solid var(--line);
-  }
-
-  .cert-status {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12px;
-    font-weight: 600;
-    color: #0F6E56;
-    background: #E1F5EE;
-    padding: 5px 10px;
-    border-radius: 100px;
-  }
-
-  .cert-status::before {
-    content: '✓';
-    font-size: 11px;
-  }
-
-  .cert-year {
-    font-size: 12px;
-    color: var(--gray-500);
-    font-weight: 400;
-  }
-
-  .cert-placeholder {
-    border: 1.5px dashed var(--gray-300);
-    background: transparent;
-  }
-
-  .cert-placeholder .cert-icon { background: var(--gray-50); }
-  .cert-placeholder .cert-name { color: var(--gray-500); }
-  .cert-placeholder .cert-status {
-    color: var(--gray-500);
-    background: var(--gray-50);
-  }
-  .cert-placeholder .cert-status::before { content: '·'; }
-
-  /* FADE IN ANIMATIONS */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(28px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-
-  @keyframes fadeIn {
-    from { opacity: 0; }
-    to   { opacity: 1; }
-  }
-
-  @keyframes scaleIn {
-    from { opacity: 0; transform: scale(0.88); }
-    to   { opacity: 1; transform: scale(1); }
-  }
-
-  /* Elements start hidden; JS adds .is-visible */
-  .fade-up,
-  .fade-in,
-  .fade-scale {
-    opacity: 0;
-  }
-
-  .fade-up.is-visible {
-    animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
-
-  .fade-in.is-visible {
-    animation: fadeIn 0.65s ease forwards;
-  }
-
-  .fade-scale.is-visible {
-    animation: scaleIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
-
-  /* Staggered delay helpers */
-  .delay-1 { animation-delay: 0.08s !important; }
-  .delay-2 { animation-delay: 0.16s !important; }
-  .delay-3 { animation-delay: 0.24s !important; }
-  .delay-4 { animation-delay: 0.32s !important; }
-  .delay-5 { animation-delay: 0.40s !important; }
-  .delay-6 { animation-delay: 0.48s !important; }
-
-  /* Respect reduced-motion: skip all animations */
-  @media (prefers-reduced-motion: reduce) {
-    .fade-up, .fade-in, .fade-scale {
-      opacity: 1 !important;
-      animation: none !important;
-    }
-  }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gilda Palomar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..600&family=EB+Garamond:ital,wght@0,400;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 
-<!-- NAV -->
 <nav>
-<div class="nav-inner">
-  <a href="#" class="nav-logo">Gilda T. Palomar</a>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#training">Training</a></li>
-    <li><a href="#certificates">Certificates</a></li>
-    <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
-  </ul>
-</div>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">Gilda Palomar</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#expertise">Expertise</a></li>
+      <li><a href="#clients">Clients</a></li>
+      <li><a href="#software">Software</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact" class="nav-cta">Contact</a></li>
+    </ul>
+  </div>
 </nav>
 
 <!-- HERO -->
 <section class="hero" id="top">
-<div class="container">
-  <div class="hero-grid">
-    <div class="hero-left">
-      <div class="hero-tag fade-up">Available for Remote Work</div>
-      <h1 class="fade-up delay-1">Operations &amp; Freight<br><em>Virtual Assistant</em></h1>
-      <p class="hero-sub fade-up delay-2">15+ years of experience in operations coordination, billing, and administrative support — now bringing that expertise to freight brokerage and dispatch as a certified Freight VA.</p>
-      <div class="hero-actions fade-up delay-3">
-        <a href="#contact" class="btn-primary">Work with me</a>
-        <a href="#experience" class="btn-ghost">View experience →</a>
-      </div>
-      <div class="hero-stats fade-up delay-4">
-        <div>
-          <div class="stat-num">15+</div>
-          <div class="stat-label">Years of experience</div>
-        </div>
-        <div>
-          <div class="stat-num">3</div>
-          <div class="stat-label">Industries served</div>
-        </div>
-        <div>
-          <div class="stat-num">Xero</div>
-          <div class="stat-label">Certified accountant</div>
-        </div>
-        <div>
-          <div class="stat-num">DAT</div>
-          <div class="stat-label">Load Board certified</div>
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-tag fade-up is-visible">Bookkeeper · Xero Certified</div>
+        <h1 class="fade-up is-visible delay-1">Gilda <br><em>Palomar</em></h1>
+        <p class="hero-sub fade-up is-visible delay-2">
+          Philippines · 📞 +63 956 483 1950 · ✉️ gildapalomar23@gmail.com<br>
+          <span style="display:inline-block;margin-top:8px;font-weight:500;">LinkedIn: linkedin.com/in/gilda-palomar23</span>
+        </p>
+        <div class="hero-stats fade-up is-visible delay-3">
+          <div class="stat-item"><div class="stat-num">17+</div><div class="stat-label">Years accounting</div></div>
+          <div class="stat-item"><div class="stat-num">12+</div><div class="stat-label">Process improvement</div></div>
+          <div class="stat-item"><div class="stat-num">Xero</div><div class="stat-label">Certified Associate</div></div>
         </div>
       </div>
-    </div>
-    <div class="hero-photo-wrap fade-scale delay-2">
-      <div class="hero-photo-ring">
-        <div class="hero-photo-inner">
-          <img src="images/gilda.png" alt="gilda palomar PFP">
+      <div class="hero-avatar fade-up is-visible delay-2">
+        <div class="avatar-ring">
+          <div class="inner">
+            <img src="assets/images/gilda.png" alt="gilda palomar PFP">
+          </div>
         </div>
       </div>
     </div>
   </div>
-</div>
 </section>
-
-<!-- TICKER -->
-<div class="ticker fade-in" aria-hidden="true">
-  <div class="ticker-inner">
-    <span class="ticker-item"><span>/</span> Freight Brokerage & Dispatch</span>
-    <span class="ticker-item"><span>/</span> DAT Load Board Navigation</span>
-    <span class="ticker-item"><span>/</span> Operations Coordination</span>
-    <span class="ticker-item"><span>/</span> Carrier Setup & Communication</span>
-    <span class="ticker-item"><span>/</span> Accounts Receivable</span>
-    <span class="ticker-item"><span>/</span> Xero Certified</span>
-    <span class="ticker-item"><span>/</span> Google Workspace Expert</span>
-    <span class="ticker-item"><span>/</span> Shipment Tracking</span>
-    <span class="ticker-item"><span>/</span> Time Zone Flexible</span>
-    <!-- duplicate for seamless loop -->
-    <span class="ticker-item"><span>/</span> Freight Brokerage & Dispatch</span>
-    <span class="ticker-item"><span>/</span> DAT Load Board Navigation</span>
-    <span class="ticker-item"><span>/</span> Operations Coordination</span>
-    <span class="ticker-item"><span>/</span> Carrier Setup & Communication</span>
-    <span class="ticker-item"><span>/</span> Accounts Receivable</span>
-    <span class="ticker-item"><span>/</span> Xero Certified</span>
-    <span class="ticker-item"><span>/</span> Google Workspace Expert</span>
-    <span class="ticker-item"><span>/</span> Shipment Tracking</span>
-    <span class="ticker-item"><span>/</span> Time Zone Flexible</span>
-  </div>
-</div>
 
 <!-- ABOUT -->
 <section id="about">
-<div class="container">
-  <p class="section-eyebrow fade-up">About</p>
-  <div class="about-grid">
-    <div>
-      <h2 class="section-title fade-up delay-1">Keeping Freight Moving Through Reliable Operations and Documentation</h2>
-      <div class="about-body fade-up delay-2">
-        <p>Leveraging years of experience in operations, sales support, billing, and administrative coordination, I bring a strong foundation in managing structured workflows, client communication, and accurate documentation. I specialize in ensuring that every process is handled with precision—from data entry and record keeping to invoicing and collections—supporting smooth and efficient business operations.</p>
-        <p>As I transition into a Freight Virtual Assistant role, I apply my background in coordinating with clients, processing financial and operational documents, and maintaining organized systems to support end-to-end freight processes. I am committed to ensuring every shipment is accurately documented, closely monitored, and efficiently managed from pickup to delivery, invoicing, and collections.</p>
-      </div>
-    </div>
-    <div>
-      <ul class="detail-list fade-up delay-2">
-        <li>
-          <span class="key">Location</span>
-          <span class="val">Quezon City, Philippines</span>
-        </li>
-        <li>
-          <span class="key">Mobile</span>
-          <span class="val">+63 956 483 1950</span>
-        </li>
-        <li>
-          <span class="key">Email</span>
-          <span class="val">gildapalomar23@gmail.com</span>
-        </li>
-        <li>
-          <span class="key">Education</span>
-          <span class="val">BS Accountancy, PUP Manila</span>
-        </li>
-        <li>
-          <span class="key">Availability</span>
-          <span class="val">Open to remote work</span>
-        </li>
-        <li>
-          <span class="key">Time Zone Flexibility</span>
-          <span class="val">US/AU/NZ hours accommodated</span>
-        </li>
-        <li>
-          <span class="key">Certification</span>
-          <span class="val">Xero Certified Associate</span>
-        </li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- EXPERIENCE -->
-<section id="experience" class="exp-section">
-<div class="container">
-  <p class="section-eyebrow fade-up">Work Experience</p>
-  <h2 class="section-title fade-up delay-1">A track record built across operations, finance, and logistics.</h2>
-  <hr class="rule">
-
-  <div class="exp-list">
-
-    <div class="exp-item fade-up delay-1">
-      <div class="exp-meta">
-        <p class="exp-period">Jan 2022 – Present</p>
-        <p class="exp-company">Systech Integration &amp; Security Solutions, Inc.</p>
+  <div class="container">
+    <p class="section-eyebrow fade-up">About</p>
+    <div class="about-grid">
+      <div>
+        <h2 class="section-title fade-up delay-1">Bookkeeper | Xero Certified | QuickBooks | AP/AR | Bank Reconciliation | Financial Reporting | Excel & Google Sheets</h2>
+        <div class="about-body fade-up delay-2">
+          <p>Results-driven Bookkeeper committed to helping businesses maintain accurate financial records, optimize accounting processes, and improve operational efficiency. Experienced in managing the full accounting cycle, including invoicing, accounts payable and receivable, reconciliations, and month-end reporting. QuickBooks Online and Xero Certified, with specialized expertise in construction accounting and project costing.</p>
+          <p>Beyond traditional bookkeeping, I designed and implemented a centralized Google Sheets-based accounting, accounts receivable, and operations management system that became the company's single source of truth. The system streamlined project mobilization, progress tracking, materials availability, billing, collections, and cross-functional collaboration by integrating data across multiple departments. It enhanced operational visibility, enabled performance monitoring, supported data-driven financial decision-making, and strengthened internal controls through the reconciliation of warehouse inventory and company assets.</p>
+        </div>
       </div>
       <div>
-        <h3 class="exp-role">Operations Specialist</h3>
-        <ul class="exp-tasks">
-          <li>Coordinate daily operational activities to ensure efficient workflow, project execution, and timely service delivery.</li>
-          <li>Manage technician scheduling and dispatch coordination to support field operations and customer requirements.</li>
-          <li>Track project progress, manpower allocation, and resource utilization across multiple departments.</li>
-          <li>Maintain accurate operational records, reports, project documentation, and status updates.</li>
-          <li>Collaborate with Sales, Accounting, Warehouse, and Technical teams for seamless project implementation.</li>
-          <li>Monitor inventory movements and coordinate material issuance and returns with warehouse personnel.</li>
-          <li>Identify process improvement opportunities and implement workflow enhancements for efficiency gains.</li>
+        <ul class="detail-list fade-up delay-2">
+          <li><span class="key">Location</span><span class="val">Philippines</span></li>
+          <li><span class="key">Phone</span><span class="val">+63 956 483 1950</span></li>
+          <li><span class="key">Email</span><span class="val">gildapalomar23@gmail.com</span></li>
+          <li><span class="key">Certification</span><span class="val">Xero Certified Associate</span></li>
+          <li><span class="key">Education</span><span class="val">BS Accountancy, PUP</span></li>
+          <li><span class="key">Availability</span><span class="val">Remote / flexible</span></li>
         </ul>
-        <div class="exp-achievement">Designed and implemented a company-wide Google Sheets operational tracking system used across Operations, Sales, Accounting, and Warehouse departments — covering project monitoring, manpower scheduling, billing coordination, and inventory tracking.</div>
       </div>
     </div>
-
-    <div class="exp-item fade-up delay-2">
-      <div class="exp-meta">
-        <p class="exp-period">Sep 2013 – Dec 2021</p>
-        <p class="exp-company">Glasstemp Industries Corporation</p>
-      </div>
-      <div>
-        <h3 class="exp-role">Billing &amp; Collections Supervisor</h3>
-        <ul class="exp-tasks">
-          <li>Reviewed Statements of Account and reminder letters for issuance to clients.</li>
-          <li>Conducted client visits for credit line evaluation and relationship management.</li>
-          <li>Handled accounts with disputes and managed the full Accounts Receivable lifecycle.</li>
-          <li>Attended court hearings and mediation sessions for the collection of unpaid accounts.</li>
-        </ul>
-        <div class="exp-achievement">Recovered long-outstanding receivables through successful legal collection processes, significantly improving the company's cash flow position.</div>
-      </div>
-    </div>
-
-    <div class="exp-item fade-up delay-3">
-      <div class="exp-meta">
-        <p class="exp-period">Apr 2006 – Jun 2011</p>
-        <p class="exp-company">Star Paper Corporation</p>
-      </div>
-      <div>
-        <h3 class="exp-role">Management Accountant</h3>
-        <ul class="exp-tasks">
-          <li>Prepared Head Office Financial Statements and reviewed Branch Financial Statements.</li>
-          <li>Monitored branches' daily sales, collections, and accounts receivable.</li>
-          <li>Prepared account analyses and handled amortization of prepayments and depreciation schedules.</li>
-        </ul>
-        <div class="exp-achievement">Authored the Executive Summary template for monthly reporting, which was adopted as the standard format across all branches.</div>
-      </div>
-    </div>
-
   </div>
-</div>
 </section>
 
-<!-- SKILLS -->
-<section id="skills">
-<div class="container">
-  <p class="section-eyebrow fade-up">Technical Competencies</p>
-  <h2 class="section-title fade-up delay-1">The tools and platforms I work with every day.</h2>
-  <hr class="rule">
+<!-- EXPERTISE - What I bring to your business -->
+<section id="expertise" class="exp-section">
+  <div class="container">
+    <p class="section-eyebrow fade-up">What I bring to your business</p>
+    <h2 class="section-title fade-up delay-1">Core expertise and capabilities.</h2>
+    <hr class="rule">
 
-  <div class="skills-grid">
-    <div class="skill-card fade-up delay-1">
-      <div class="skill-card-icon">📊</div>
-      <p class="skill-card-title">Microsoft Excel</p>
-      <div class="skill-tags">
-        <span class="skill-tag">Pivot Tables</span>
-        <span class="skill-tag">VLOOKUP / XLOOKUP</span>
-        <span class="skill-tag">Power Query</span>
-        <span class="skill-tag">Power Pivot</span>
-        <span class="skill-tag">Conditional Formatting</span>
-      </div>
-    </div>
-
-    <div class="skill-card fade-up delay-2">
-      <div class="skill-card-icon">☁️</div>
-      <p class="skill-card-title">Google Workspace</p>
-      <div class="skill-tags">
-        <span class="skill-tag">Google Sheets</span>
-        <span class="skill-tag">Google Docs</span>
-        <span class="skill-tag">Google Slides</span>
-        <span class="skill-tag">Google Drive</span>
-        <span class="skill-tag">Apps Script</span>
-      </div>
-    </div>
-
-    <div class="skill-card fade-up delay-3">
-      <div class="skill-card-icon">💬</div>
-      <p class="skill-card-title">Communications</p>
-      <div class="skill-tags">
-        <span class="skill-tag">Zoom</span>
-        <span class="skill-tag">Microsoft Teams</span>
-        <span class="skill-tag">Google Meet</span>
-        <span class="skill-tag">Outlook</span>
-        <span class="skill-tag">Slack</span>
-      </div>
-    </div>
-
-    <div class="skill-card fade-up delay-4">
-      <div class="skill-card-icon">🧾</div>
-      <p class="skill-card-title">Accounting Systems</p>
-      <div class="skill-tags">
-        <span class="skill-tag">Xero (Certified)</span>
-        <span class="skill-tag">QuickBooks Online</span>
-        <span class="skill-tag">Microsoft AX Dynamics</span>
-        <span class="skill-tag">NetSuite</span>
+    <div class="content-block fade-up delay-1">
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;">
+        <span style="background:var(--white);padding:10px 24px;border-radius:40px;font-size:14px;border:1px solid var(--gray-100);">Bookkeeping/Accounting – 17 years</span>
+        <span style="background:var(--white);padding:10px 24px;border-radius:40px;font-size:14px;border:1px solid var(--gray-100);">QuickBooks Online/Desktop</span>
+        <span style="background:var(--white);padding:10px 24px;border-radius:40px;font-size:14px;border:1px solid var(--gray-100);">Xero</span>
+        <span style="background:var(--white);padding:10px 24px;border-radius:40px;font-size:14px;border:1px solid var(--gray-100);">Financial Reporting and Analysis – 17 years</span>
+        <span style="background:var(--white);padding:10px 24px;border-radius:40px;font-size:14px;border:1px solid var(--gray-100);">Process Improvements – 12 years</span>
+        <span style="background:var(--white);padding:10px 24px;border-radius:40px;font-size:14px;border:1px solid var(--gray-100);">Management/Leadership – 12 years</span>
       </div>
     </div>
   </div>
-
-  <div class="fade-up delay-2" style="margin-top: 64px;">
-    <p class="section-eyebrow">Professional Attributes</p>
-    <div class="soft-list" style="margin-top: 20px;">
-      <span class="soft-pill">Critical Thinking</span>
-      <span class="soft-pill">Problem Solving</span>
-      <span class="soft-pill">Clear Communication</span>
-      <span class="soft-pill">Time Management</span>
-      <span class="soft-pill">Adaptability</span>
-      <span class="soft-pill">Time Zone Flexibility</span>
-    </div>
-  </div>
-</div>
 </section>
 
-<!-- FREIGHT TRAINING -->
-<section id="training" class="training-section">
-<div class="container">
-  <p class="section-eyebrow fade-up">Freight Certification</p>
-  <h2 class="section-title fade-up delay-1">Certified in freight brokerage and dispatch operations.</h2>
-  <hr class="rule">
-  <div class="training-grid fade-up delay-2">
-    <div class="training-item">Shipment Cycle</div>
-    <div class="training-item">DAT Load Board Navigation &amp; Load Searching</div>
-    <div class="training-item">Freight Dispatch Process</div>
-    <div class="training-item">Carrier Packet &amp; Carrier Setup Procedures</div>
-    <div class="training-item">Load Booking &amp; Load Coordination</div>
-    <div class="training-item">Shipper &amp; Carrier Communication</div>
-    <div class="training-item">Rate Confirmation Review</div>
-    <div class="training-item">Freight Documentation Management</div>
-    <div class="training-item">Truck Dispatch Scheduling</div>
-    <div class="training-item">Shipment Tracking &amp; Status Updates</div>
-    <div class="training-item">Freight Broker Operations</div>
-    <div class="training-item">Customer Service in Logistics</div>
-    <div class="training-item">Transportation Industry Terminology</div>
-    <div class="training-item">Basic Freight Rate Analysis</div>
+<!-- CLIENTS -->
+<section id="clients">
+  <div class="container">
+    <p class="section-eyebrow fade-up">Clients I worked with</p>
+    <h2 class="section-title fade-up delay-1">Industries I serve.</h2>
+    <hr class="rule">
+
+    <div class="content-block fade-up delay-1">
+      <div class="two-col">
+        <div>
+          <h3>With hands-on experience:</h3>
+          <ul>
+            <li>Construction</li>
+            <li>Retail/Wholesale</li>
+            <li>Manufacturing</li>
+            <li>Property management/Real Estate</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Knowledgeable/Studied:</h3>
+          <ul>
+            <li>Logistics/Freight brokering and dispatching</li>
+            <li>Insurance</li>
+          </ul>
+        </div>
+      </div>
+    </div>
   </div>
-</div>
 </section>
 
-<!-- CERTIFICATES -->
-<section id="certificates" class="cert-section">
-<div class="container">
-  <p class="section-eyebrow fade-up">Certificates &amp; Credentials</p>
-  <h2 class="section-title fade-up delay-1">Qualifications that back the work.</h2>
-  <hr class="rule">
+<!-- SOFTWARE -->
+<section id="software" class="exp-section">
+  <div class="container">
+    <p class="section-eyebrow fade-up">Software I'm proficient</p>
+    <h2 class="section-title fade-up delay-1">Tools and platforms I work with.</h2>
+    <hr class="rule">
 
-  <div class="cert-cards">
-
-    <div class="cert-card fade-up delay-1">
-      <div class="cert-icon">🚚</div>
-      <p class="cert-issuer">Freight Training Program</p>
-      <h3 class="cert-name">Freight Brokerage &amp; Dispatch</h3>
-      <p class="cert-desc">Comprehensive training covering the full shipment cycle, DAT Load Board navigation, carrier setup, load booking, rate confirmation, and freight documentation management.</p>
-      <div class="cert-footer">
-        <span class="cert-status">Certified</span>
-        <span class="cert-year">2024</span>
+    <div class="content-block fade-up delay-1">
+      <div style="display:flex;flex-wrap:wrap;gap:12px;">
+        <span style="background:var(--white);padding:10px 24px;border-radius:40px;font-size:14px;border:1px solid var(--gray-100);">QuickBooks Online/Desktop</span>
+        <span style="background:var(--white);padding:10px 24px;border-radius:40px;font-size:14px;border:1px solid var(--gray-100);">Xero</span>
+        <span style="background:var(--white);padding:10px 24px;border-radius:40px;font-size:14px;border:1px solid var(--gray-100);">NetSuite</span>
+        <span style="background:var(--white);padding:10px 24px;border-radius:40px;font-size:14px;border:1px solid var(--gray-100);">Microsoft AX Dynamics</span>
+        <span style="background:var(--white);padding:10px 24px;border-radius:40px;font-size:14px;border:1px solid var(--gray-100);">Microsoft Office</span>
+        <span style="background:var(--white);padding:10px 24px;border-radius:40px;font-size:14px;border:1px solid var(--gray-100);">Google Suite</span>
       </div>
     </div>
-
-    <div class="cert-card fade-up delay-2">
-      <div class="cert-icon">🧾</div>
-      <p class="cert-issuer">Xero</p>
-      <h3 class="cert-name">Xero Certified Associate</h3>
-      <p class="cert-desc">Certified in Xero accounting software, covering cloud-based bookkeeping, accounts receivable and payable, bank reconciliation, and financial reporting.</p>
-      <div class="cert-footer">
-        <span class="cert-status">Certified</span>
-        <span class="cert-year">2005</span>
-      </div>
-    </div>
-
-    <div class="cert-card fade-up delay-3">
-      <div class="cert-icon">🎓</div>
-      <p class="cert-issuer">Polytechnic University of the Philippines</p>
-      <h3 class="cert-name">Bachelor of Science in Accountancy</h3>
-      <p class="cert-desc">Four-year degree in accountancy covering financial accounting, management accounting, auditing, taxation, and business law. Graduated 2003.</p>
-      <div class="cert-footer">
-        <span class="cert-status">Completed</span>
-        <span class="cert-year">1999 – 2003</span>
-      </div>
-    </div>
-
-    <div class="cert-card cert-placeholder fade-up delay-4">
-      <div class="cert-icon">＋</div>
-      <p class="cert-issuer">Upcoming</p>
-      <h3 class="cert-name">Additional credentials coming soon</h3>
-      <p class="cert-desc">Actively pursuing further certifications in logistics, dispatch, and virtual assistant tools to continue growing as a freight VA professional.</p>
-      <div class="cert-footer">
-        <span class="cert-status">In Progress</span>
-        <span class="cert-year">2025</span>
-      </div>
-    </div>
-
   </div>
-</div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <p class="section-eyebrow fade-up">Education</p>
+    <h2 class="section-title fade-up delay-1">Academic background.</h2>
+    <hr class="rule">
+
+    <div class="content-block fade-up delay-1">
+      <div style="background:var(--gray-50);padding:32px 36px;border-radius:8px;border:1px solid var(--gray-100);">
+        <h3 style="font-family:'EB Garamond',serif;font-size:24px;font-weight:500;margin-bottom:4px;">Bachelor of Science in Accountancy</h3>
+        <p style="font-size:16px;color:var(--gray-700);">Polytechnic University of the Philippines</p>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- CONTACT -->
 <section id="contact" class="contact-section">
-<div class="container">
-  <p class="section-eyebrow fade-up">Get in Touch</p>
-  <h2 class="contact-title fade-up delay-1">Ready to support your<br><em>freight operations</em> remotely.</h2>
-  <div class="contact-links fade-up delay-2">
-    <a href="mailto:gildapalomar23@gmail.com" class="contact-link">
-      <span class="contact-link-label">Email</span>
-      <span class="contact-link-val">gildapalomar23@gmail.com</span>
-    </a>
-    <a href="tel:+639564831950" class="contact-link">
-      <span class="contact-link-label">Mobile</span>
-      <span class="contact-link-val">+63 956 483 1950</span>
-    </a>
-    <div class="contact-link">
-      <span class="contact-link-label">Location</span>
-      <span class="contact-link-val">Quezon City, Philippines</span>
-    </div>
-    <div class="contact-link">
-      <span class="contact-link-label">Availability</span>
-      <span class="contact-link-val">Open to remote roles</span>
+  <div class="container">
+    <p class="section-eyebrow fade-up">Get in Touch</p>
+    <h2 class="contact-title fade-up delay-1">Let's keep your books <br><em>accurate and efficient</em>.</h2>
+    <div class="contact-links fade-up delay-2">
+      <a href="mailto:gildapalomar23@gmail.com" class="contact-link"><span class="label">Email</span><span class="value">gildapalomar23@gmail.com</span></a>
+      <a href="tel:+639564831950" class="contact-link"><span class="label">Mobile</span><span class="value">+63 956 483 1950</span></a>
+      <div class="contact-link"><span class="label">Location</span><span class="value">Philippines</span></div>
+      <div class="contact-link"><span class="label">LinkedIn</span><span class="value">linkedin.com/in/gilda-palomar23</span></div>
     </div>
   </div>
-</div>
 </section>
 
 <footer>
-<div class="container" style="display:flex;justify-content:space-between;align-items:center;padding-top:0;padding-bottom:0;">
-  <span>© 2025 Gilda T. Palomar</span>
-  <span>Operations Specialist · Freight Virtual Assistant</span>
-</div>
+  <div class="container" style="display:flex;justify-content:space-between;align-items:center;padding:0 40px;flex-wrap:wrap;">
+    <span>© 2025 Gilda Palomar</span>
+    <span>Bookkeeper · Xero Certified · Operations</span>
+  </div>
 </footer>
 
-
 <script>
-(function () {
-  // Observe elements and add .is-visible when they enter viewport
-  var observer = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
+  (function(){
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
 
-  document.querySelectorAll('.fade-up, .fade-in, .fade-scale').forEach(function (el) {
-    observer.observe(el);
-  });
-})();
+    document.querySelectorAll('.fade-up, .fade-in').forEach(el => observer.observe(el));
+  })();
 </script>
+
 </body>
 </html>
