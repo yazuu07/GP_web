@@ -164,6 +164,14 @@ section { padding: 80px 0; }
   max-width: 520px;
 }
 
+.hero-sub .hero-icon {
+  width: 15px;
+  height: 15px;
+  vertical-align: -2px;
+  margin: 0 2px;
+  flex-shrink: 0;
+}
+
 .hero-stats {
   display: flex;
   gap: 36px;
@@ -186,6 +194,80 @@ section { padding: 80px 0; }
   letter-spacing: 0.04em;
   margin-top: 4px;
 }
+
+/* Xero / QuickBooks stat-items are buttons: same look as the other
+   stat-items, but clickable to reveal the actual badge in the lightbox. */
+.stat-item--clickable {
+  border: none;
+  background: none;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+  cursor: zoom-in;
+  font-family: inherit;
+  position: relative;
+}
+.stat-item--clickable .stat-num {
+  transition: color 0.2s;
+}
+.stat-item--clickable:hover .stat-num,
+.stat-item--clickable:focus-visible .stat-num {
+  color: var(--accent);
+}
+.stat-item--clickable .stat-label {
+  text-decoration: underline;
+  text-decoration-color: var(--gray-300);
+  text-underline-offset: 3px;
+}
+.stat-item--clickable:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+}
+
+/* Fullscreen lightbox for badge images */
+.lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(14, 14, 16, 0.92);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 40px;
+  cursor: zoom-out;
+}
+.lightbox-overlay.is-open {
+  display: flex;
+  animation: fadeIn 0.2s ease forwards;
+}
+.lightbox-overlay img {
+  max-width: min(90vw, 720px);
+  max-height: 80vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  background: var(--white);
+  border-radius: 8px;
+  padding: 32px 40px;
+}
+.lightbox-close {
+  position: absolute;
+  top: 24px;
+  right: 32px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.06);
+  color: var(--white);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lightbox-close:hover { background: rgba(255,255,255,0.14); }
 
 .hero-avatar {
   display: flex;
@@ -407,6 +489,50 @@ section { padding: 80px 0; }
   transition: opacity 0.2s;
 }
 .contact-link:hover .value { opacity: 0.7; }
+
+/* "Let's Connect" one-click tabs (Email / WhatsApp / Telegram) */
+.connect-block {
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+.connect-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+  margin-bottom: 16px;
+}
+.connect-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.connect-tab {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 22px;
+  border-radius: 100px;
+  border: 1px solid rgba(255,255,255,0.16);
+  background: rgba(255,255,255,0.04);
+  color: var(--white);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+}
+.connect-tab:hover {
+  border-color: var(--accent-light);
+  background: rgba(255,255,255,0.09);
+  transform: translateY(-2px);
+}
+.connect-tab svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
 
 footer {
   background: var(--black);
